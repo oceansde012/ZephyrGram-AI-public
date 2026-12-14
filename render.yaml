@@ -1,0 +1,73 @@
+services:
+  - type: web
+    name: zephyrgram-ai
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node src/index.js
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: UPSTREAM_BASE_URL
+        sync: false
+      - key: UPSTREAM_API_KEY
+        sync: false
+      # Reserve upstream keys, e.g. "reserve=sk-...". Failover order: UPSTREAM_API_KEY first, then these.
+      - key: UPSTREAM_API_KEYS
+        sync: false
+      # One reserve key per variable ("key" or "label=key"); UPSTREAM_API_KEYS_3.._9 / UPSTREAM_API_KEY_2.._9 work the same way.
+      - key: UPSTREAM_API_KEYS_2
+        sync: false
+      - key: EXTRA_UPSTREAMS
+        sync: false
+      - key: EXTRA_KEY_NIM
+        sync: false
+      - key: EXTRA_KEY_MISTRAL
+        sync: false
+      - key: EXTRA_KEY_OPENROUTER
+        sync: false
+      - key: EXTRA_KEY_GROQ
+        sync: false
+      - key: DEFAULT_MODEL
+        sync: false
+      - key: MODEL_FALLBACKS
+        sync: false
+      # Virtual model best-of: candidates (one per family, max 3) and judge (default: the first candidate).
+      - key: BEST_OF_MODELS
+        sync: false
+      - key: BEST_OF_JUDGE
+        sync: false
+      - key: BEST_OF_TIMEOUT_MS
+        value: "45000"
+      # Comma separated models that accept images (OpenAI image_url parts), in order of preference.
+      - key: VISION_MODELS
+        sync: false
+      # Speech-to-text: STT_BASE_URL / STT_API_KEY fall back to UPSTREAM_*. Set STT_API_KEY yourself in the dashboard.
+      - key: STT_BASE_URL
+        sync: false
+      - key: STT_API_KEY
+        sync: false
+      - key: STT_MODEL
+        sync: false
+      - key: MAX_AUDIO_BYTES
+        value: "3145728"
+      - key: MAX_CHAT_BODY_BYTES
+        value: "8388608"
+      # Owner admin API (mint tokens without Telegram). Set in the Render dashboard; min 32 chars.
+      - key: ADMIN_SECRET
+        sync: false
+      # Telegram bot is OPTIONAL: leave BOT_TOKEN / OWNER_TELEGRAM_ID empty to run without it.
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_TELEGRAM_ID
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: TOKEN_PEPPER
+        generateValue: true
+      - key: RATE_LIMIT_PER_MIN
+        value: "30"

@@ -1,0 +1,23 @@
+{
+  "name": "zephyrgram-ai",
+  "version": "0.1.0",
+  "description": "OpenAI-compatible AI proxy with Telegram-based access approval for ZephyrGram",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "start:env": "node --env-file=.env src/index.js",
+    "dev": "node --env-file=.env --watch src/index.js",
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\"",
+    "eval": "node evals/run.js"
+  },
+  "dependencies": {
+    "@fastify/multipart": "^9.4.0",
+    "fastify": "^5.0.0",
+    "pg": "^8.12.0"
+  }
+}
